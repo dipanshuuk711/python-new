@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>Welcome to the Signup Page!</p>
+    <form action="/submit" method="POST">
+        <label for="username">Username:</label>
+        <br>
+        <input type="text" name="username" placeholder="Username">
+        <br>
+        <label for="password">Password:</label>
+        <br>
+        <input type="password" name="password" placeholder="Password">
+        <br>
+        <label for="confirm_password">Confirm Password:</label>
+        <br>
+        <button type="submit">Signup</button>
+    </form>
+</body>
+<style>
+    body {
+        background-color: #000000;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        color: #ffffff;
+        padding-top: 50px;
+    }
+    form {
+        display: flex;
+        text-align: center;
+        align-content: center;
+        flex-direction: column;
+        text-align: left;
+        align-items: center;
+        margin-top: 20px;
+    }
+    inpuit {
+        margin-bottom: 10px;
+        padding: 5px;
+        width: 200px;
+    }
+    button {
+        padding: 10px 20px;
+        background-color: #b5e128;
+        color: #000000;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+    p {
+        font-size: 24px;
+        color: #b5e128;
+    }
+</style>
+</html>
