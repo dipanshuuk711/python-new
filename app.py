@@ -1,17 +1,4 @@
-from flask import Flask, render_template, request
-from datetime import datetime
-from dotenv import load_dotenv
-from pymongo import MongoClient
-import os
-load_dotenv()
-
-MONGO_URI = os.getenv("MONGO_URI")
-
-client = MongoClient(MONGO_URI)
-
-db = client.test
-
-collection = db['flask-assignment']
+from flask import Flask, render_template, jsonify, request
 
 app = Flask(__name__)
 
@@ -19,13 +6,22 @@ app = Flask(__name__)
 def home():
     return render_template('index.html')
 
-@app.route('/submit', methods=['POST'])
-def submit():
+@app.route('/api', methods=['GET'])
+def get_names():
+    names_list = []
+    
+    try:
+        with open('names.txt', 'r', encoding='utf-8') as file:
+            for line in file:
+                clean_name = line.strip()
+                if clean_name:  
+                    names_list.append({"name": clean_name})
+                    
+        return jsonify(names_list), 200
 
-    formdata = request.form.to_dict()
-    print(formdata)
-    collection.insert_one(formdata)
-    return "Signup successful!!"
+    except FileNotFoundError:
+        return jsonify({"error": "File not found"}), 404
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(host='0.0.0.0', port= 8000, debug=True)
+
